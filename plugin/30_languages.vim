@@ -107,7 +107,14 @@ if executable('marksman')
         \args: ['server'],
         \syncInit: v:true })
 endif
-
+if executable('ctags-lsp')
+  call add(lspServers, #{
+        \   name: 'ctags_lsp',
+        \   filetype: ['hare'],
+        \   path: exepath('ctags-lsp'),
+        \   args: [],
+        \ })
+endif
 
 autocmd User LspSetup call LspAddServer(lspServers)
 

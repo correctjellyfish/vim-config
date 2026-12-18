@@ -97,6 +97,8 @@ Plug 'iamcco/markdown-preview.nvim', { 'do': 'cd app && npx --yes yarn install' 
 Plug 'yegappan/lsp'
 " Autoformatting
 Plug 'vim-autoformat/vim-autoformat'
+" Hare
+Plug 'https://git.sr.ht/~sircmpwn/hare.vim'
 " Testing
 Plug 'vim-test/vim-test'
 " Debugging
