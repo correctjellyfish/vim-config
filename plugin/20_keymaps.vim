@@ -45,22 +45,42 @@ nnoremap - :VimExplorer<CR>
 
 " Lsp Keybinds
 " These keybindings are default in Neovim
-nnoremap [d :LspDiag prev<CR>
-nnoremap ]d :LspDiag next<CR>
+nnoremap [d :LspPreviousDiagnostic<CR>
+nnoremap ]d :LspNextDiagnostic<CR>
 " See `:help K` for why this keymap
 nnoremap K  <cmd>LspHover<cr>
 nnoremap grn :LspRename<CR>
 nnoremap gra :LspCodeAction<CR>
 nnoremap grr :LspPeekReferences<CR>
-nnoremap gri :LspGotoImpl<CR>
+nnoremap gri :LspImplementation<CR>
 nnoremap gO :LspDocumentSymbol<CR>
-nnoremap <C-s> :LspShowSignature<CR>
 " Other useful functions
-nnoremap grd :LspGotoDefinition<CR>
+nnoremap grd :LspDefinition<CR>
 " In C, this would take you to the header file
-nnoremap grD :LspGotoDeclaration<CR>
-nnoremap grt :LspGotoTypeDef<CR>
-nnoremap gW :LspSymbolSearch<CR>
+nnoremap grD :LspDeclaration<CR>
+nnoremap grt :LspTypeDefinition<CR>
+nnoremap gW <plug>(lsp-workspace-symbol-search)
+
+" Keymap for pinning main with tinymist
+function! TinymistPinMain()
+  echo expand('%:p')
+  call lsp#send_request('tinymist', {
+        \ 'method': 'workspace/executeCommand',
+        \ 'params': {
+        \   'command': 'tinymist.pinMain',
+        \   'arguments': [expand('%:p')],
+        \  }
+        \})
+endfunction
+function! TinymistUnpinMain()
+  call lsp#send_request('tinymist', {
+        \ 'method': 'workspace/executeCommand',
+        \ 'params': {
+        \   'command': 'tinymist.pinMain',
+        \   'arguments': [v:null],
+        \  }
+        \})
+endfunction
 
 " GitGutter Keybinds
 let g:gitgutter_map_keys = 0
@@ -97,10 +117,10 @@ xmap y <plug>(YoinkYankPreserveCursorPosition)
 nnoremap [<space>  :<c-u>put! =repeat(nr2char(10), v:count1)<cr>'[
 nnoremap ]<space>  :<c-u>put =repeat(nr2char(10), v:count1)<cr>
 
-" Configure completion
+" Configure completion (Using asyncomplete)
 inoremap <expr> <Tab>   pumvisible() ? "\<C-n>" : "\<Tab>"
 inoremap <expr> <S-Tab> pumvisible() ? "\<C-p>" : "\<S-Tab>"
-inoremap <expr> <CR>    pumvisible() ? "\<C-y>" : "\<CR>"
+inoremap <expr> <cr>    pumvisible() ? asyncomplete#close_popup() : "\<cr>"
 
 " Allow repeated indent/unindent
 vnoremap > >gv
@@ -119,9 +139,9 @@ nnoremap <silent> [ :<c-u>WhichKey  '['<CR>
 let g:which_key_map =  {}
 let g:which_key_map.b = {
       \ 'name' : '+[B]uffer',
-      \'d': ['bd', '[D]elete'],
-      \'b': 'Previous [B]uffer',
-      \'s': ['Buffer', '[S]earch'],
+      \ 'd': ['bd', '[D]elete'],
+      \ 'b': 'Previous [B]uffer',
+      \ 's': ['Buffer', '[S]earch'],
       \}
 " Above doesn't work for this keymap for ~some~ reason
 nnoremap <leader>bb :b#<CR>
@@ -160,11 +180,16 @@ let g:which_key_map['l'] = {
       \ 'name': '+[L]anguage',
       \ 'a': ['LspCodeAction','[A]ction'],
       \ 'd': ['LspPeekDefinition','[D]efinition'],
-      \ 'D': ['LspGotoDeclaration','[D]eclaration'],
-      \ 'f': ['LspFormat','[F]ormat'],
+      \ 'D': ['LspDeclaration','[D]eclaration'],
+      \ 'f': ['LspDocumentFormat','[F]ormat'],
+      \ 'F': ['LspDocumentRangeFormat','[F]ormat Range'],
+      \ 'i': ['LspPeekImplementation', '[I]mplementation'],
+      \ 'l': ['LspStatus', '[L]SP Status'],
       \ 'p': ['MarkdownPreview','Markdown [P]review'],
+      \ 'P': ['call TinymistPinMain()', 'Tinymist [P]in Main'],
+      \ 'U': ['call TinymistUnpinMain()', 'Tinymist [U]npin Main'],
       \ 'r': ['LspRename','[R]ename'],
-      \ 'R': ['LspPeekReferences','[R]eferences'],
+      \ 'R': ['LspReferences','[R]eferences'],
       \ 's': ['LspDocumentSymbol','[S]ymbol'],
       \ 'S': ['LspDiagCurrent', '[S]how Current Diagnostic']
       \}

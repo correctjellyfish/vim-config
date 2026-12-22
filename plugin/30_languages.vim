@@ -5,118 +5,146 @@
 " Tag generation
 " Use vcs to list files to generate tags for
 let g:gutentags_file_list_command = {
-      \ 'markers': {
-      \ '.git': 'git ls-files',
-      \ '.hg': 'hg files',
-      \ },
-      \ }
+            \ 'markers': {
+            \ '.git': 'git ls-files',
+            \ '.hg': 'hg files',
+            \ },
+            \ }
 let g:gutentags_ctags_exclude = ['.venv', '.pixi', '.tox']
 
 " ############
 " ### LSP ####
 " ############
-let lspOpts = #{
-      \autoHighlightDiags: v:true,
-      \showDiagWithVirtualText: v:true,
-      \diagVirtualTextAlign: "after",
-      \diagVirtualTextWrap: "truncate"
-      \}
-autocmd User LspSetup call LspOptionsSet(lspOpts)
+" Performance settings
+let g:lsp_use_native_client = 1
+let g:lsp_semantic_enabled = 1
 
-let lspServers = []
+" Server defitions
+" C/C++
 if executable('clangd')
-  call add(lspServers, #{
-        \   name: 'clang',
-        \   filetype: ['c', 'cpp'],
-        \   path: exepath('clangd'),
-        \   args: ['--background-index'],
-        \ })
+    au User lsp_setup call lsp#register_server({
+                \ 'name': 'clangd',
+                \ 'cmd': {server_info->['clangd', '-background-index']},
+                \ 'whitelist': ['c', 'cpp', 'objc', 'objcpp'],
+                \ })
 endif
-if executable('ty')
-  call add(lspServers,#{
-        \   name: 'ty',
-        \   filetype: 'python',
-        \   path: exepath('ty'),
-        \   args: ['server'],
-        \   rootSearch: ['pyproject.toml', 'pixi.toml', '.venv/', '.git/'],
-        \ })
-endif
-if executable('ruff')
-  call add(lspServers,#{
-        \   name: 'ruff',
-        \   filetype: 'python',
-        \   path: exepath('ruff'),
-        \   args: ['server'],
-        \   rootSearch: ['pyproject.toml', 'pixi.toml', '.venv/', '.git/'],
-        \ })
-endif
+
+" Go
 if executable('gopls')
-  call add(lspServers,#{
-        \    name: 'golang',
-        \    filetype: ['go', 'gomod'],
-        \    path: exepath('gopls'),
-        \    args: ['serve'],
-        \    rootSearch: ['go.mod'],
-        \    syncInit: v:true
-        \  })
+    au User lsp_setup call lsp#register_server({
+                \ 'name': 'gopls',
+                \ 'cmd': {server_info->['gopls', '-remote=auto']},
+                \ 'allowlist': ['go', 'gomod', 'gohtmltmpl', 'gotexttmpl'],
+                \ })
+    autocmd BufWritePre *.go
+                \ call execute('LspDocumentFormatSync') |
+                \ call execute('LspCodeActionSync source.organizeImports')
 endif
+
+" Hare
+if executable('ctags-lsp')
+    au User lsp_setup call lsp#register_server({
+                \ 'name': 'ctags_lsp',
+                \ 'cmd': {server_info->['ctags-lsp']},
+                \ 'allowlist': ['hare'],
+                \ })
+endif
+
+" Markdown
+if executable('marksman')
+    au User lsp_setup call lsp#register_server({
+                \ 'name': 'marksman',
+                \ 'cmd': {server_info->['marksman', 'server']},
+                \ 'allowlist': ['markdown'],
+                \ })
+endif
+
+
+" Python
+let s:python_root_markers = ['.venv/', 'pyproject.toml', 'pixi.toml', '.git/']
+if executable('ty')
+    au User lsp_setup call lsp#register_server({
+                \ 'name': 'ty',
+                \ 'cmd': {server_info->['ty', 'server']},
+                \ 'root_uri':{server_info->lsp#utils#path_to_uri(
+                \ lsp#utils#find_nearest_parent_file_directory(
+                \   lsp#utils#get_buffer_path(),
+                \   s:python_root_markers
+                \ ))},
+                \ 'allowlist': ['python'],
+                \ })
+endif
+
+if executable('ruff')
+    au User lsp_setup call lsp#register_server({
+                \ 'name': 'ruff',
+                \ 'cmd': {server_info->['ruff', 'server']},
+                \ 'root_uri':{server_info->lsp#utils#path_to_uri(
+                \ lsp#utils#find_nearest_parent_file_directory(
+                \   lsp#utils#get_buffer_path(),
+                \   s:python_root_markers
+                \ ))},
+                \ 'allowlist': ['python'],
+                \ })
+endif
+
+" Rust
 if executable('rust-analyzer')
-  call add(lspServers,#{
-        \    name: 'rustlang',
-        \    filetype: ['rust'],
-        \    path: exepath('rust-analyzer'),
-        \    rootSearch: ['cargo.toml'],
-        \    args: [],
-        \    syncInit: v:true
-        \ })
+    au User lsp_setup call lsp#register_server({
+                \ 'name': 'rust-analyzer',
+                \ 'cmd': {server_info->['rust-analyzer']},
+                \ 'allowlist': ['rust'],
+                \ })
 endif
+
+" Typst
 if executable('harper-ls')
-  call add(lspServers,#{
-        \    name: 'harper',
-        \    filetype: ['markdown', 'typst'],
-        \    path: exepath('harper-ls'),
-        \    args: ['--stdio'],
-        \    syncInit: v:true
-        \ })
+    au User lsp_setup call lsp#register_server({
+                \ 'name': 'harper',
+                \ 'cmd': {server_info->['harper-ls', '--stdio']},
+                \ 'allowlist': ['typst', 'markdown']
+                \ })
 endif
 if executable('tinymist')
-  call add(lspServers,#{
-        \    name: 'tinymist',
-        \    filetype: ['typst'],
-        \    path: exepath('tinymist'),
-        \    args: [],
-        \    syncInit: v:true,
-        \    rootSearch: ['.git/'],
-        \ })
-endif
-if executable('zls')
-  call add(lspServers,#{
-        \    name: 'zls',
-        \    filetype: ['zig'],
-        \    path: exepath('zls'),
-        \    rootSearch: ['build.zig'],
-        \    args: [],
-        \    syncInit: v:true
-        \ })
-endif
-if executable('marksman')
-  call add(lspServers,#{
-        \name: 'marksman',
-        \filetype: ['markdown'],
-        \path: exepath('marksman'),
-        \args: ['server'],
-        \syncInit: v:true })
-endif
-if executable('ctags-lsp')
-  call add(lspServers, #{
-        \   name: 'ctags_lsp',
-        \   filetype: ['hare'],
-        \   path: exepath('ctags-lsp'),
-        \   args: [],
-        \ })
+    au User lsp_setup call lsp#register_server({
+                \ 'name': 'tinymist',
+                \ 'cmd': {server_info->['tinymist']},
+                \ 'allowlist': ['typst']
+                \ })
 endif
 
-autocmd User LspSetup call LspAddServer(lspServers)
+" Zig
+if executable('zls')
+    au User lsp_setup call lsp#register_server({
+                \ 'name': 'zig-language-server',
+                \ 'cmd': {server_info->['zls']},
+                \ 'root_uri':{server_info->lsp#utils#path_to_uri(
+                \ lsp#utils#find_nearest_parent_file_directory(
+                \   lsp#utils#get_buffer_path(),
+                \   ['build.zig', '.git/']
+                \ ))},
+                \ 'allowlist': ['zig'],
+                \ })
+endif
+
+
+
+" ################
+" ### Snippets ###
+" ################
+" Expand
+imap <expr> <C-j>   vsnip#expandable()  ? '<Plug>(vsnip-expand)'         : '<C-j>'
+smap <expr> <C-j>   vsnip#expandable()  ? '<Plug>(vsnip-expand)'         : '<C-j>'
+
+" Expand or jump
+imap <expr> <C-l>   vsnip#available(1)  ? '<Plug>(vsnip-expand-or-jump)' : '<C-l>'
+smap <expr> <C-l>   vsnip#available(1)  ? '<Plug>(vsnip-expand-or-jump)' : '<C-l>'
+
+" Jump forward or backward
+imap <expr> <Tab>   vsnip#jumpable(1)   ? '<Plug>(vsnip-jump-next)'      : '<Tab>'
+smap <expr> <Tab>   vsnip#jumpable(1)   ? '<Plug>(vsnip-jump-next)'      : '<Tab>'
+imap <expr> <S-Tab> vsnip#jumpable(-1)  ? '<Plug>(vsnip-jump-prev)'      : '<S-Tab>'
+smap <expr> <S-Tab> vsnip#jumpable(-1)  ? '<Plug>(vsnip-jump-prev)'      : '<S-Tab>'
 
 
 " ###############

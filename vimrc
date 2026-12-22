@@ -93,8 +93,15 @@ Plug 'iamcco/markdown-preview.nvim', { 'do': 'cd app && npx --yes yarn install' 
 " ---------
 " Languages
 " ---------
-" Enable LSP
-Plug 'yegappan/lsp'
+" " Enable LSP
+Plug 'prabirshrestha/vim-lsp' " Client
+Plug 'prabirshrestha/asyncomplete.vim' " Completion
+Plug 'prabirshrestha/asyncomplete-lsp.vim' " Connects LSP to completion
+
+" Snippets
+Plug 'hrsh7th/vim-vsnip'
+Plug 'hrsh7th/vim-vsnip-integ'
+
 " Autoformatting
 Plug 'vim-autoformat/vim-autoformat'
 " Hare
