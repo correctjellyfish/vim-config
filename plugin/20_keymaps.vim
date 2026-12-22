@@ -106,16 +106,12 @@ nmap P <plug>(YoinkPaste_P)
 nmap gp <plug>(YoinkPaste_gp)
 nmap gP <plug>(YoinkPaste_gP)
 
-" Toggle whether pase if formatted
+" Toggle whether paste is formatted
 nmap <c-=> <plug>(YoinkPostPasteToggleFormat)
 
 " Preserve position on yanking
 nmap y <plug>(YoinkYankPreserveCursorPosition)
 xmap y <plug>(YoinkYankPreserveCursorPosition)
-
-" Quickly add blank lines
-nnoremap [<space>  :<c-u>put! =repeat(nr2char(10), v:count1)<cr>'[
-nnoremap ]<space>  :<c-u>put =repeat(nr2char(10), v:count1)<cr>
 
 " Configure completion (Using asyncomplete)
 inoremap <expr> <Tab>   pumvisible() ? "\<C-n>" : "\<Tab>"
@@ -166,15 +162,15 @@ let g:which_key_map.f = {
       \}
 let g:which_key_map.g = {
       \'name' : '+[G]it',
-      \ 'g': ['Git','[G]it (fugitive)'],
-      \ 'b': ['Git blame','[B]lame'],
-      \ 'd': ['Git difftool','[D]iff'],
-      \ 'm': ['Git mergetool','[M]erge'],
-      \ 'a': ['Gwrite','[A]dd'],
-      \ 'T': ['GitGutterToggle','[T]oggle Gutter'],
-      \ 's': ['GitGutterStageHunk','[S]tage hunk'],
-      \ 'u': ['GitGutterUndoHunk','[U]ndo hunk'],
-      \ 'p': ['GitGutterPreviewHunk','[P]review'],
+      \ 'g': [':Git','[G]it (fugitive)'],
+      \ 'b': [':Git blame','[B]lame'],
+      \ 'd': [':Git difftool','[D]iff'],
+      \ 'm': [':Git mergetool','[M]erge'],
+      \ 'a': [':Gwrite','[A]dd'],
+      \ 'T': [':GitGutterToggle','[T]oggle Gutter'],
+      \ 's': [':GitGutterStageHunk','[S]tage hunk'],
+      \ 'u': [':GitGutterUndoHunk','[U]ndo hunk'],
+      \ 'p': [':GitGutterPreviewHunk','[P]review'],
       \}
 let g:which_key_map['l'] = {
       \ 'name': '+[L]anguage',
@@ -185,9 +181,9 @@ let g:which_key_map['l'] = {
       \ 'F': ['LspDocumentRangeFormat','[F]ormat Range'],
       \ 'i': ['LspPeekImplementation', '[I]mplementation'],
       \ 'l': ['LspStatus', '[L]SP Status'],
-      \ 'p': ['MarkdownPreview','Markdown [P]review'],
-      \ 'P': ['call TinymistPinMain()', 'Tinymist [P]in Main'],
-      \ 'U': ['call TinymistUnpinMain()', 'Tinymist [U]npin Main'],
+      \ 'p': [':MarkdownPreview','Markdown [P]review'],
+      \ 'P': [':call TinymistPinMain()', 'Tinymist [P]in Main'],
+      \ 'U': [':call TinymistUnpinMain()', 'Tinymist [U]npin Main'],
       \ 'r': ['LspRename','[R]ename'],
       \ 'R': ['LspReferences','[R]eferences'],
       \ 's': ['LspDocumentSymbol','[S]ymbol'],
