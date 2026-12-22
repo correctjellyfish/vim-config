@@ -97,6 +97,10 @@ Plug 'iamcco/markdown-preview.nvim', { 'do': 'cd app && npx --yes yarn install' 
 Plug 'prabirshrestha/vim-lsp' " Client
 Plug 'prabirshrestha/asyncomplete.vim' " Completion
 Plug 'prabirshrestha/asyncomplete-lsp.vim' " Connects LSP to completion
+Plug 'prabirshrestha/asyncomplete-file.vim' " Completions for filenames
+Plug 'prabirshrestha/asyncomplete-buffer.vim' " Completions for filenames
+Plug 'Shougo/neco-vim' " For vimscript completion
+Plug 'prabirshrestha/asyncomplete-necovim.vim' " Hooks neco-vim into asyncomplete
 
 " Snippets
 Plug 'hrsh7th/vim-vsnip'
