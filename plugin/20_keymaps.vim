@@ -187,7 +187,6 @@ let g:which_key_map['l'] = {
       \ 'r': ['LspRename','[R]ename'],
       \ 'R': ['LspReferences','[R]eferences'],
       \ 's': ['LspDocumentSymbol','[S]ymbol'],
-      \ 'S': ['LspDiagCurrent', '[S]how Current Diagnostic']
       \}
 let g:which_key_map.m = [":make", '[M]ake']
 let g:which_key_map.o = {
