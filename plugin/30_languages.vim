@@ -16,7 +16,12 @@ let g:gutentags_ctags_exclude = ['.venv', '.pixi', '.tox']
 " ### LSP ####
 " ############
 " Configuration
-let g:lsp_diagnostics_virtual_text_enabled = 1
+let g:lsp_diagnostics_enabled = 1 " Enable diagnostics to be shown
+let g:lsp_diagnostics_virtual_text_enabled = 1 " Enable virtual text diagnostics
+let g:lsp_diagnostics_virtual_text_insert_mode_enabled = 1 " Enable virtual text diagnostics in insert mode
+let g:lsp_diagnostics_virtual_text_align = "after" " Show diagnostic after end of text on line
+let g:lsp_diagnostics_virtual_text_wrap = "truncate" " Don't try to wrap to nextline
+let g:lsp_diagnostics_virtual_text_tidy = 1 " Show only most important diagnostic
 
 " Performance settings
 let g:lsp_use_native_client = 1
