@@ -15,6 +15,9 @@ let g:gutentags_ctags_exclude = ['.venv', '.pixi', '.tox']
 " ############
 " ### LSP ####
 " ############
+" Configuration
+let g:lsp_diagnostics_virtual_text_enabled = 1
+
 " Performance settings
 let g:lsp_use_native_client = 1
 let g:lsp_semantic_enabled = 1
@@ -145,14 +148,3 @@ imap <expr> <Tab>   vsnip#jumpable(1)   ? '<Plug>(vsnip-jump-next)'      : '<Tab
 smap <expr> <Tab>   vsnip#jumpable(1)   ? '<Plug>(vsnip-jump-next)'      : '<Tab>'
 imap <expr> <S-Tab> vsnip#jumpable(-1)  ? '<Plug>(vsnip-jump-prev)'      : '<S-Tab>'
 smap <expr> <S-Tab> vsnip#jumpable(-1)  ? '<Plug>(vsnip-jump-prev)'      : '<S-Tab>'
-
-
-" ###############
-" ### Format ####
-" ###############
-" Definition for mdformat
-let g:formatdef_mdformat = '"mdformat -"'
-let g:formatters_markdown = ['mdformat']
-
-let g:formatdef_typstyle = '"typstyle"'
-let g:formatters_typst = ['typstyle']

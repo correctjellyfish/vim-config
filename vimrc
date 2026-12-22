@@ -102,8 +102,6 @@ Plug 'prabirshrestha/asyncomplete-lsp.vim' " Connects LSP to completion
 Plug 'hrsh7th/vim-vsnip'
 Plug 'hrsh7th/vim-vsnip-integ'
 
-" Autoformatting
-Plug 'vim-autoformat/vim-autoformat'
 " Hare
 Plug 'https://git.sr.ht/~sircmpwn/hare.vim'
 " Testing

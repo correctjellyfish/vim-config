@@ -19,6 +19,3 @@ let g:slime_bracketed_paste = 1
 
 " Vim-test
 let g:test#strategy = 'make'
-
-" Autoformatting
-au BufWrite * :Autoformat
