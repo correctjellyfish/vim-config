@@ -10,6 +10,7 @@ if empty(glob(data_dir . '/autoload/plug.vim'))
   autocmd VimEnter * PlugInstall --sync | source $MYVIMRC
 endif
 call plug#begin()
+
 " ------
 " Editor
 " ------
@@ -105,6 +106,7 @@ Plug 'prabirshrestha/asyncomplete-necovim.vim' " Hooks neco-vim into asyncomplet
 " Snippets
 Plug 'hrsh7th/vim-vsnip'
 Plug 'hrsh7th/vim-vsnip-integ'
+Plug 'rafamadriz/friendly-snippets'
 
 " Hare
 Plug 'https://git.sr.ht/~sircmpwn/hare.vim'
@@ -140,4 +142,5 @@ Plug 'airblade/vim-gitgutter'
 Plug 'tpope/vim-fugitive'
 " Commit viewer
 Plug 'junegunn/gv.vim'
+
 call plug#end()
